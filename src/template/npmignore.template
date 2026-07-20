@@ -1,0 +1,9 @@
+src/
+tests/
+tsconfig.json
+tsconfig.build.json
+*.tsbuildinfo
+.eslintrc.json
+.DS_Store
+*.log
+node_modules/

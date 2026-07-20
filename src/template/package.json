@@ -1,0 +1,27 @@
+{
+  "name": "@example/{{PLUGIN_SLUG}}",
+  "version": "1.0.0",
+  "description": "{{PLUGIN_DESCRIPTION}}",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "keywords": [
+    "velocms",
+    "plugin",
+    "{{PLUGIN_CATEGORY}}"
+  ],
+  "author": "{{AUTHOR_NAME}}",
+  "license": "MIT",
+  "dependencies": {
+    "@velocms/plugin-sdk": "^1.0.0-alpha.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0",
+    "@types/react": "^19.0.0"
+  }
+}

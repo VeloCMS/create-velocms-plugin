@@ -1,0 +1,83 @@
+/**
+ * {{PLUGIN_NAME}} — tests
+ *
+ * Uses @velocms/plugin-sdk/test-helpers to write unit tests without
+ * a running VeloCMS instance. Replace with your own test cases.
+ */
+
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+import { mockVelocms } from "@velocms/plugin-sdk/test-helpers";
+import { manifest, afterPostPublish } from "../src/index.js";
+
+test("manifest is exported with correct name", () => {
+  assert.ok(manifest);
+  assert.equal(manifest.name, "@example/{{PLUGIN_SLUG}}");
+  assert.equal(manifest.displayName, "{{PLUGIN_NAME}}");
+});
+
+test("manifest has required fields", () => {
+  assert.ok(manifest.version);
+  assert.ok(manifest.description);
+  assert.ok(manifest.author?.name);
+  assert.ok(manifest.entry?.runtime);
+  assert.ok(manifest.permissions_displayed_to_user?.length);
+});
+
+test("afterPostPublish executes without throwing", async () => {
+  const ctx = mockVelocms({
+    tenant: { id: "t1", slug: "{{PLUGIN_SLUG}}-test", locale: "en-US" },
+    settings: { blogName: "Test Blog", plan: "pro" },
+  });
+
+  const payload = { post: { slug: "test-post", title: "Test Post" } };
+
+  // Should resolve without error
+  await assert.doesNotReject(() => afterPostPublish(payload as never, ctx));
+});
+
+test("mockVelocms provides working kv store", async () => {
+  const ctx = mockVelocms({ kvStore: { existing_key: "existing_value" } });
+
+  // Pre-seeded key readable
+  assert.equal(await ctx.kv.get("existing_key"), "existing_value");
+
+  // Set + get roundtrip
+  await ctx.kv.set("new_key", "new_value");
+  assert.equal(await ctx.kv.get("new_key"), "new_value");
+
+  // Delete removes key
+  await ctx.kv.delete("new_key");
+  assert.equal(await ctx.kv.get("new_key"), null);
+});
+
+test("mockVelocms records log calls", async () => {
+  const ctx = mockVelocms();
+
+  ctx.log.info("test info message", { extra: "data" });
+  ctx.log.warn("test warn message");
+  ctx.log.error("test error message");
+
+  assert.equal(ctx._logs.length, 3);
+  assert.equal(ctx._logs[0]?.level, "info");
+  assert.equal(ctx._logs[0]?.message, "test info message");
+  assert.deepEqual(ctx._logs[0]?.data, { extra: "data" });
+  assert.equal(ctx._logs[1]?.level, "warn");
+  assert.equal(ctx._logs[2]?.level, "error");
+});
+
+test("mockVelocms records fetch calls", async () => {
+  const ctx = mockVelocms({
+    fetchResponse: { ok: true, status: 200, data: { success: true } },
+  });
+
+  const res = await ctx.fetch("https://api.example.com/webhook", {
+    method: "POST",
+    body: JSON.stringify({ event: "post_published" }),
+  });
+
+  assert.ok(res.ok);
+  assert.equal(ctx._fetchCalls.length, 1);
+  assert.equal(ctx._fetchCalls[0]?.url, "https://api.example.com/webhook");
+  assert.equal(ctx._fetchCalls[0]?.options?.method, "POST");
+});

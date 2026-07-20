@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // tsconfig.json extends the VeloCMS monorepo root tsconfig.json, which
+    // sets "noEmit": true (it's a Next.js app config used only for
+    // typechecking — Next.js/Turbopack do the actual compiling). This
+    // package is a standalone npm CLI compiled by plain `tsc`, so the
+    // build config MUST explicitly override noEmit back to false or
+    // `npm run build` silently produces zero JS output while still
+    // exiting 0.
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": false,
+    "sourceMap": false,
+    "removeComments": true
+  },
+  "exclude": ["**/*.test.ts"]
+}

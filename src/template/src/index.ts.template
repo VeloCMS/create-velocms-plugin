@@ -1,0 +1,72 @@
+/**
+ * {{PLUGIN_NAME}}
+ *
+ * A minimal VeloCMS plugin scaffold showing how to:
+ * 1. Export a `manifest` object (required)
+ * 2. Implement hook handlers (see manifest.entry.runtime)
+ * 3. Export admin settings UI (optional, see manifest.entry.admin)
+ */
+
+import type {
+  PluginManifest,
+  HookContext,
+  AfterPostPublishPayload,
+} from "@velocms/plugin-sdk";
+
+/**
+ * Plugin manifest — declares metadata, capabilities, and entry points.
+ * This is the canonical shape that the VeloCMS review pipeline validates.
+ */
+export const manifest: PluginManifest = {
+  $schema: "https://velocms.org/schemas/plugin-v2.json",
+  name: "@example/{{PLUGIN_SLUG}}",
+  displayName: "{{PLUGIN_NAME}}",
+  version: "1.0.0",
+  description: "{{PLUGIN_DESCRIPTION}}",
+  author: {
+    name: "{{AUTHOR_NAME}}",
+    email: "author@example.com",
+  },
+  type: "{{PLUGIN_TYPE}}" as any,
+  category: "{{PLUGIN_CATEGORY}}",
+  icon: "./icon.png",
+  engines: {
+    velocms: ">=1.0.0",
+  },
+  capabilities: {
+    content: { read: true },
+  },
+  pricing: {
+    model: "free",
+  },
+  entry: {
+    runtime: "./dist/runtime.js",
+    // admin: "./dist/admin.js", // Uncomment to enable admin UI
+  },
+  permissions_displayed_to_user: [
+    "Read your posts and pages",
+  ],
+  license: "MIT",
+};
+
+/**
+ * Hook handler example.
+ *
+ * Replace this with actual logic for your plugin. VeloCMS matches exported
+ * function names against the SDK's `HookName` union — export a function
+ * named exactly like the hook you want to handle, e.g.:
+ * - `afterPostPublish`: fired when a post is published
+ * - `afterPostCreate` / `afterPostUpdate` / `afterPostDelete`
+ * - `afterMemberSignup` / `afterMemberUpdate`
+ * - `onAppStart`: fired once when the plugin runtime loads (init logic)
+ *
+ * Import the `HookName` union from `@velocms/plugin-sdk` for the full list.
+ */
+export async function afterPostPublish(
+  payload: AfterPostPublishPayload,
+  ctx: HookContext
+): Promise<void> {
+  ctx.log.info("Post published", { slug: payload.post.slug });
+
+  // Example: validate content, send a webhook via ctx.fetch(), etc.
+}

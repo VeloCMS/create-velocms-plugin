@@ -1,0 +1,50 @@
+{
+  "name": "create-velocms-plugin",
+  "version": "1.0.0",
+  "description": "Scaffolding tool for VeloCMS plugin development",
+  "type": "module",
+  "bin": {
+    "create-velocms-plugin": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-template.mjs",
+    "typecheck": "tsc --noEmit",
+    "dev": "node dist/cli.js",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "keywords": [
+    "velocms",
+    "cms",
+    "plugin",
+    "cli",
+    "scaffold",
+    "scaffolding",
+    "generator",
+    "create-velocms-plugin"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "VeloCMS",
+    "url": "https://velocms.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VeloCMS/create-velocms-plugin.git"
+  },
+  "homepage": "https://velocms.org/developers/sdk",
+  "bugs": {
+    "url": "https://github.com/VeloCMS/create-velocms-plugin/issues"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,18 @@
+/**
+ * Admin UI component for {{PLUGIN_NAME}}
+ *
+ * Optional: only loaded in the admin dashboard if manifest.entry.admin
+ * is uncommented in manifest.json.
+ *
+ * This is a React component — return JSX for settings UI.
+ */
+
+export default function AdminPanel() {
+  return (
+    <div style={{ padding: "1rem" }}>
+      <h2>{{PLUGIN_NAME}} Settings</h2>
+      <p>Configure your plugin here.</p>
+      {/* Add form fields, toggles, etc. */}
+    </div>
+  );
+}
